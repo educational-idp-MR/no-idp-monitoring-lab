@@ -1,5 +1,6 @@
 # GitHub Pages Configuration
 title: Laboratorio de Telemetría y Observabilidad
+title_en: Telemetry and Observability Lab
 description: Taller práctico de métricas, logs y dashboards con Prometheus, Grafana y Loki
 theme: jekyll-theme-cayman
 
@@ -26,3 +27,15 @@ github:
 exclude:
   - CHANGELOG.md
   - assets/css/style.scss
+
+# Languages: Spanish in docs/, English in docs/en/ (same file names)
+defaults:
+  - scope:
+      path: ""
+    values:
+      lang: es
+  - scope:
+      path: "en"
+    values:
+      lang: en
+      description: Hands-on workshop on metrics, logs and dashboards with Prometheus, Grafana and Loki

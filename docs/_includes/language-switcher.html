@@ -1,0 +1,14 @@
+{%- comment -%}
+  Every Spanish page /x has its English version at /en/x (same file name in docs/en/).
+{%- endcomment -%}
+{%- if page.lang == "en" -%}
+  {%- assign en_url = page.url -%}
+  {%- assign es_url = page.url | remove_first: "/en" -%}
+{%- else -%}
+  {%- assign es_url = page.url -%}
+  {%- assign en_url = page.url | prepend: "/en" -%}
+{%- endif -%}
+<nav class="language-switcher" aria-label="{% if page.lang == 'en' %}Language{% else %}Idioma{% endif %}">
+  <a href="{{ es_url | relative_url }}" lang="es" hreflang="es"{% unless page.lang == "en" %} class="active" aria-current="true"{% endunless %}>Español</a>
+  <a href="{{ en_url | relative_url }}" lang="en" hreflang="en"{% if page.lang == "en" %} class="active" aria-current="true"{% endif %}>English</a>
+</nav>
