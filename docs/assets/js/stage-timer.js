@@ -1,6 +1,36 @@
 // Stage Timer for Lab Documentation
 // Tracks time spent on each stage
 
+const TIMER_TEXTS = {
+  es: {
+    title: 'Tiempo en esta etapa',
+    start: 'Iniciar',
+    pause: 'Pausar',
+    finish: 'Finalizar Etapa',
+    reset: 'Reiniciar',
+    completed: '¡Etapa completada!',
+    totalTime: 'Tiempo total',
+    saved: 'Registrado en tu navegador',
+    confirmReset: '¿Estás seguro de reiniciar el timer de esta etapa?',
+    startFirst: '⚠️ Inicia el timer primero para registrar tu tiempo.'
+  },
+  en: {
+    title: 'Time on this stage',
+    start: 'Start',
+    pause: 'Pause',
+    finish: 'Finish Stage',
+    reset: 'Reset',
+    completed: 'Stage completed!',
+    totalTime: 'Total time',
+    saved: 'Saved in your browser',
+    confirmReset: 'Are you sure you want to reset the timer for this stage?',
+    startFirst: '⚠️ Start the timer first to record your time.'
+  }
+};
+
+// The page language comes from <html lang="...">; Spanish is the default
+const T = TIMER_TEXTS[document.documentElement.lang] || TIMER_TEXTS.es;
+
 class StageTimer {
   constructor(stageId, stageName) {
     this.stageId = stageId;
@@ -47,14 +77,14 @@ class StageTimer {
       <div class="timer-box">
         <div class="timer-header">
           <span class="timer-icon">⏱️</span>
-          <span class="timer-title">Tiempo en esta etapa</span>
+          <span class="timer-title">${T.title}</span>
         </div>
         <div class="timer-display" id="timer-display">00:00:00</div>
         <div class="timer-controls">
-          <button id="timer-start" class="timer-btn timer-btn-start">▶️ Iniciar</button>
-          <button id="timer-pause" class="timer-btn timer-btn-pause" style="display:none;">⏸️ Pausar</button>
-          <button id="timer-finish" class="timer-btn timer-btn-finish">✅ Finalizar Etapa</button>
-          <button id="timer-reset" class="timer-btn timer-btn-reset">🔄 Reiniciar</button>
+          <button id="timer-start" class="timer-btn timer-btn-start">▶️ ${T.start}</button>
+          <button id="timer-pause" class="timer-btn timer-btn-pause" style="display:none;">⏸️ ${T.pause}</button>
+          <button id="timer-finish" class="timer-btn timer-btn-finish">✅ ${T.finish}</button>
+          <button id="timer-reset" class="timer-btn timer-btn-reset">🔄 ${T.reset}</button>
         </div>
         <div class="timer-info" id="timer-info"></div>
       </div>
@@ -131,9 +161,9 @@ class StageTimer {
     const infoDiv = document.getElementById('timer-info');
     infoDiv.innerHTML = `
       <div class="timer-completion">
-        🎉 <strong>¡Etapa completada!</strong><br>
-        Tiempo total: <strong>${timeText}</strong><br>
-        <small>Registrado en tu navegador</small>
+        🎉 <strong>${T.completed}</strong><br>
+        ${T.totalTime}: <strong>${timeText}</strong><br>
+        <small>${T.saved}</small>
       </div>
     `;
     
@@ -142,7 +172,7 @@ class StageTimer {
   }
   
   reset() {
-    if (confirm('¿Estás seguro de reiniciar el timer de esta etapa?')) {
+    if (confirm(T.confirmReset)) {
       this.pause();
       this.elapsedTime = 0;
       this.updateDisplay();
@@ -284,7 +314,7 @@ function setupFinishButton(stageId, stageName, timerInstance) {
       if (nextUrl && nextUrl.trim() !== '') {
         window.location.href = nextUrl;
       } else {
-        alert('⚠️ Inicia el timer primero para registrar tu tiempo.');
+        alert(T.startFirst);
       }
     }
   });

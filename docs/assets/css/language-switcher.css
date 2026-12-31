@@ -1,0 +1,41 @@
+/* Language switcher shown in the page header */
+
+.page-header {
+  position: relative;
+}
+
+.language-switcher {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: inline-flex;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 0.9rem;
+}
+
+.language-switcher a {
+  padding: 0.4rem 0.9rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+.language-switcher a:hover,
+.language-switcher a:focus {
+  background: rgba(255, 255, 255, 0.2);
+  text-decoration: none;
+}
+
+.language-switcher a.active {
+  background: #fff;
+  color: #155799;
+  font-weight: 700;
+}
+
+@media (max-width: 42em) {
+  .language-switcher {
+    position: static;
+    margin-bottom: 1rem;
+  }
+}
